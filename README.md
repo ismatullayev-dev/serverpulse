@@ -1,25 +1,29 @@
-# ServerPulse v2.0
+# ServerPulse V2.0
 
-AI-assisted Python learning project for Ismatullayev Kamronbek.
-A local disk and TCP health monitor with JSON configuration, timestamped history,
-and exit codes suitable for automation. Only monitor systems you are authorized to test.
+Ismatullayev Kamronbek uchun sun’iy intellekt yordamida tayyorlangan o‘quv loyihasi.
 
-## Run
-Python 3.10+, standard library only.
-- python monitor_v2.py
-- python monitor_v2.py --report
-- python -m unittest discover -v
+## Loyiha haqida
 
-Edit pulse.example.json to configure disk paths and TCP targets.
-The example TCP target requires a local service on port 8000.
-Exit code 1 indicates an unhealthy check. Keep history files outside version control.
+Disk hajmi va TCP port ulanishini tekshirish, natijalarni tarixda saqlash.
 
-## Modules
-- pulse_checks.py: disk and TCP probes
-- pulse_config.py: configuration validation
-- pulse_history.py: JSONL persistence
-- pulse_service.py: monitor orchestration
-- monitor_v2.py: CLI
-- test_pulse_v2.py: offline tests
+## Ishga tushirish
 
-Original main.py remains available.
+Python 3.10+.
+
+```bash
+python monitor_v2.py
+python monitor_v2.py --report
+```
+
+## Foydalanish
+pulse.example.json faylida disk va portni sozlang. Faqat ruxsat etilgan tizimlarni tekshiring.
+
+## Fayllar tuzilishi
+pulse_checks.py — tekshiruv; pulse_config.py — sozlamalar; pulse_history.py — tarix; pulse_service.py — boshqaruv; monitor_v2.py — terminal dasturi.
+
+## Sinov
+```bash
+python -m unittest discover -v
+```
+
+Avvalgi versiya fayllari saqlangan.
