@@ -1,17 +1,25 @@
-# serverpulse
+# ServerPulse v2.0
 
-Local disk capacity and TCP availability monitoring, JSON report and exit status.
+AI-assisted Python learning project for Ismatullayev Kamronbek.
+A local disk and TCP health monitor with JSON configuration, timestamped history,
+and exit codes suitable for automation. Only monitor systems you are authorized to test.
 
-AI-assisted learning project for Ismatullayev Kamronbek.
+## Run
+Python 3.10+, standard library only.
+- python monitor_v2.py
+- python monitor_v2.py --report
+- python -m unittest discover -v
 
-## Quick start
-Python 3.10+
+Edit pulse.example.json to configure disk paths and TCP targets.
+The example TCP target requires a local service on port 8000.
+Exit code 1 indicates an unhealthy check. Keep history files outside version control.
 
-```bash
-python main.py --host localhost --port 80
-```
+## Modules
+- pulse_checks.py: disk and TCP probes
+- pulse_config.py: configuration validation
+- pulse_history.py: JSONL persistence
+- pulse_service.py: monitor orchestration
+- monitor_v2.py: CLI
+- test_pulse_v2.py: offline tests
 
-## Tests
-```bash
-python -m unittest -v
-```
+Original main.py remains available.
